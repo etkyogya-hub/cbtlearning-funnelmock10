@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LEVEL 9 — CBT Funnel Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.phone {
+  width: 360px;
+  height: 720px;
+  background: linear-gradient(145deg, #0b0b0b, #1a1a1a);
+  border-radius: 36px;
+  padding: 12px;
+  box-shadow:
+    0 0 40px rgba(0, 120, 255, 0.4),
+    inset 0 0 0 2px #1f3cff;
+  position: relative;
+}
+
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  box-shadow: 0 0 30px rgba(0,150,255,0.6);
+  pointer-events: none;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #0a0f2c, #000);
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  color: white;
+}
+
+.notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 22px;
+  background: #000;
+  border-radius: 0 0 14px 14px;
+  opacity: 0.9;
+}
+
+.center {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#brand {
+  top: 18px;
+  font-size: 13px;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
+#hook {
+  top: 26%;
+  font-size: 21px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+#question {
+  top: 18%;
+  font-size: 18px;
+  line-height: 1.4;
+  opacity: 0;
+}
+
+#partial {
+  top: 46%;
+  font-size: 16px;
+  opacity: 0;
+  color: #ffd479;
+}
+
+#timer {
+  bottom: 120px;
+  font-size: 22px;
+  opacity: 0;
+}
+
+#cta {
+  bottom: 50px;
+  font-size: 15px;
+  color: #6fa8ff;
+  opacity: 0;
+}
+
+.fadeUp {
+  animation: fadeUp 1s forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="rim"></div>
+  <div class="screen">
+    <div class="notch"></div>
+
+    <div id="brand" class="center">CBTLearning · SNBT Funnel Mode</div>
+
+    <div id="hook" class="center">
+      Orang pintar gagal bukan karena tidak bisa.<br>
+      Tapi karena salah *mendefinisikan masalah*.
+    </div>
+
+    <div id="question" class="center"></div>
+
+    <div id="partial" class="center"></div>
+
+    <div id="timer" class="center"></div>
+
+    <div id="cta" class="center">
+      Versi lengkap: 7-step Rationale Generator → link di bio
+    </div>
+
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "Dalam suatu survei, 62% responden memahami Ekonomi, 48% memahami Statistika, dan 29% memahami keduanya. Berapa persen yang tidak memahami keduanya?",
+    tease: "Kebanyakan orang langsung menjumlahkan... dan itu salah."
+  },
+  {
+    q: "Rata-rata nilai 7 siswa adalah 76. Enam siswa bernilai 70, 72, 75, 78, 80, dan 84. Berapa nilai siswa ketujuh?",
+    tease: "Langkah pertama bukan menghitung… tapi membangun ulang distribusi."
+  },
+  {
+    q: "Sebuah proyek selesai dalam 12 hari oleh 8 orang. Jika 2 orang keluar, berapa hari tambahan yang dibutuhkan?",
+    tease: "Ini bukan soal aritmetika. Ini soal struktur kerja."
+  }
+];
+
+const hookEl = document.getElementById("hook");
+const questionEl = document.getElementById("question");
+const partialEl = document.getElementById("partial");
+const timerEl = document.getElementById("timer");
+const ctaEl = document.getElementById("cta");
+
+const item = questions[Math.floor(Math.random() * questions.length)];
+questionEl.innerHTML = item.q;
+partialEl.innerHTML = "Petunjuk: " + item.tease;
+
+setTimeout(() => hookEl.classList.add("fadeUp"), 500);
+setTimeout(() => questionEl.classList.add("fadeUp"), 1800);
+setTimeout(() => partialEl.classList.add("fadeUp"), 3500);
+
+let t = 7;
+setTimeout(() => {
+  timerEl.innerHTML = "Waktu berpikir: " + t;
+  timerEl.classList.add("fadeIn");
+
+  const interval = setInterval(() => {
+    t--;
+    timerEl.innerHTML = "Waktu berpikir: " + t;
+    if (t === 0) {
+      clearInterval(interval);
+      ctaEl.classList.add("fadeIn");
+    }
+  }, 1000);
+}, 5200);
+</script>
+
+</body>
+</html>
